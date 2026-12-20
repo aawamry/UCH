@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}UCH - Sign In{% endblock %}
+
+{% block content %}
+  <section class="auth-card">
+    <h1>{{ service }}</h1>
+    <p>Sign in to continue to your connected applications.</p>
+
+    {% if error_message %}
+      <p role="alert">{{ error_message }}</p>
+    {% endif %}
+
+    <form method="post" action="{% url 'home' %}">
+      {% csrf_token %}
+
+      <div>
+        <label for="id_email">Email or Username</label>
+        <input
+          id="id_email"
+          name="username"
+          type="text"
+          autocomplete="username"
+          required
+        >
+      </div>
+
+      <div>
+        <label for="id_password">Password</label>
+        <input
+          id="id_password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <div>
+        <a href="{% url 'password_reset' %}">Forgot password?</a>
+      </div>
+
+      <button type="submit">Sign in</button>
+    </form>
+
+    <hr>
+
+    <div class="sso-providers">
+      <a href="{{ google_login_url }}">Sign in with Google</a>
+      <a href="{{ microsoft_login_url }}">Sign in with Microsoft</a>
+    </div>
+  </section>
+{% endblock %}
